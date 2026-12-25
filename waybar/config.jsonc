@@ -1,0 +1,173 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 0,
+    "margin-top": 5,
+    "margin-left": 5,
+    "margin-right": 5,
+
+    "modules-left": ["group/left"],
+    "modules-center": ["group/center"],
+    "modules-right": ["group/status", "group/system", "tray", "custom/power"],
+
+    "group/left": {
+        "orientation": "horizontal",
+        "modules": ["custom/launcher", "hyprland/workspaces", "mpris"]
+    },
+
+    "group/center": {
+        "orientation": "horizontal",
+        "modules": ["clock"]
+    },
+
+    "group/status": {
+        "orientation": "horizontal",
+        "modules": ["network", "bluetooth", "backlight", "wireplumber", "battery"]
+    },
+
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory"]
+    },
+
+    "custom/launcher": {
+        "format": "󱄅 jalo",
+        "tooltip": true,
+        "tooltip-format": "Applications",
+        "on-click": "rofi -show drun"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": 4
+        }
+    },
+
+    "mpris": {
+        "format": "󰏤 {artist} · {title}",
+        "format-paused": "󰐊 {artist} · {title}",
+        "format-stopped": "",
+        "max-length": 36,
+        "tooltip": true,
+        "tooltip-format": "{player} · {status}\n{artist} · {title}"
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "󰥔 {:%H:%M}",
+        "format-alt": "󰃭 {:%a %d %b}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "first-day-of-week": 1,
+            "format": {
+                "months": "<span color='#7dcfff'><b>{}</b></span>",
+                "days": "<span color='#c0caf5'>{}</span>",
+                "weeks": "<span color='#565f89'>W{}</span>",
+                "weekdays": "<span color='#565f89'><b>{}</b></span>",
+                "today": "<span color='#101119' background='#7dcfff'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down",
+            "on-click-right": "shift_reset"
+        }
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "{icon}  {essid}",
+        "format-ethernet": "󰈀 {ifname}",
+        "format-linked": "󰤮 {ifname}",
+        "format-disconnected": "󰤭 Offline",
+        "format-disabled": "󰤭 Disabled",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format": "{ifname}",
+        "tooltip-format-wifi": "󰤨 {essid}\n󰒍 {signalStrength}% · {frequency}\n󰩠 {ipaddr}",
+        "tooltip-format-ethernet": "󰈀 {ifname}\n󰩠 {ipaddr}",
+        "tooltip-format-disconnected": "No network connection",
+        "tooltip-format-disabled": "Wi-Fi is disabled",
+        "on-click": "foot -a nmtui nmtui"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-on": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "Bluetooth · {status}",
+        "tooltip-format-on": "Bluetooth on · no devices connected",
+        "tooltip-format-off": "Bluetooth off",
+        "tooltip-format-disabled": "Bluetooth disabled",
+        "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "󰂱 {device_alias}",
+        "tooltip-format-enumerate-connected-battery": "󰂱 {device_alias} · {device_battery_percentage}%",
+        "on-click": "rfkill toggle bluetooth"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "interval": 2,
+        "format": "󰃠 {percent}%",
+        "tooltip": false
+    },
+
+    "wireplumber": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁 muted",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "scroll-step": 5,
+        "tooltip-format": "{node_name}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "battery": {
+        "bat": "BAT0",
+        "interval": 10,
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-full": "󰁹 {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰂄 {capacity}%",
+        "format-alt": "{icon} {capacity}% · {time}",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "󰁹 {capacity}%\n󰥔 {timeTo}"
+    },
+
+    "cpu": {
+        "interval": 3,
+        "format": "󰻠 {usage}%",
+        "tooltip": false
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛 {used:.1f}G",
+        "tooltip-format": "RAM · {used:.1f} / {total:.1f} GiB ({percentage}%)"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": true,
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/waybar/scripts/power-menu.sh"
+    }
+}

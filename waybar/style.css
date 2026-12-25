@@ -1,0 +1,283 @@
+@define-color bg      #101119;
+@define-color panel   #1a1b26;
+@define-color border  #3b4261;
+@define-color fg      #c0caf5;
+@define-color fg_dim  #737aa2;
+@define-color accent  #7dcfff;
+@define-color yellow  #e0af68;
+@define-color red     #f7768e;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Single floating bar surface */
+
+window#waybar {
+    background-color: alpha(@panel, 0.78);
+    color: @fg;
+    border: 1px solid alpha(@border, 0.62);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* Transparent layout groups inside the bar surface */
+
+#group-left,
+#group-center,
+#group-status,
+#group-system,
+#tray,
+#custom-power {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+#group-left {
+    padding: 0 2px 0 8px;
+}
+
+#group-center {
+    padding: 0 4px;
+}
+
+#group-status {
+    padding: 0 2px;
+}
+
+#group-system {
+    padding: 0 2px;
+}
+
+#tray {
+    padding: 0 4px;
+}
+
+#custom-power {
+    padding: 0 8px 0 4px;
+}
+
+/* Launcher */
+
+#custom-launcher {
+    color: @accent;
+    padding: 4px 8px 4px 4px;
+    transition: all 120ms ease;
+}
+
+#custom-launcher:hover {
+    background-color: alpha(@accent, 0.12);
+}
+
+/* Workspaces */
+
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    color: alpha(@accent, 0.68);
+    background: transparent;
+    padding: 0 8px;
+    margin: 0 1px;
+    min-width: 14px;
+    border-radius: 0;
+    transition: all 120ms ease;
+}
+
+#workspaces button label {
+    padding: 0 8px;
+    margin: 0 -8px;
+}
+
+#workspaces button:hover {
+    color: @accent;
+    background-color: alpha(@accent, 0.08);
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: @accent;
+    background-color: transparent;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+#workspaces button.active label {
+    text-decoration-line: underline;
+    text-decoration-color: @accent;
+}
+
+#workspaces button.active:hover {
+    background-color: transparent;
+}
+
+#workspaces button.urgent {
+    color: @red;
+    background-color: transparent;
+}
+
+#workspaces button.urgent label {
+    text-decoration-line: underline;
+    text-decoration-color: @red;
+}
+
+#workspaces button.empty {
+    color: alpha(@accent, 0.38);
+}
+
+#workspaces button.empty.active {
+    color: @accent;
+    background-color: transparent;
+}
+
+#workspaces button.empty.active label {
+    text-decoration-line: underline;
+    text-decoration-color: @accent;
+}
+
+/* Media */
+
+#mpris {
+    color: @accent;
+    padding: 4px 8px;
+    margin-left: 2px;
+    transition: all 120ms ease;
+}
+
+#mpris:hover {
+    background-color: alpha(@accent, 0.10);
+}
+
+#mpris.paused,
+#mpris.stopped {
+    color: alpha(@accent, 0.55);
+}
+
+/* Clock */
+
+#clock {
+    color: @accent;
+    padding: 0 10px;
+    font-weight: 700;
+}
+
+/* Status and system modules */
+
+#network,
+#bluetooth,
+#backlight,
+#wireplumber,
+#battery,
+#cpu,
+#memory {
+    color: @accent;
+    padding: 4px 8px;
+    border-radius: 0;
+    transition: all 120ms ease;
+}
+
+#network.linked {
+    color: @yellow;
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @red;
+    background-color: alpha(@red, 0.12);
+}
+
+#bluetooth.off,
+#bluetooth.disabled,
+#bluetooth.no-controller {
+    color: alpha(@accent, 0.40);
+}
+
+#wireplumber.muted {
+    color: @red;
+    background-color: alpha(@red, 0.12);
+}
+
+#battery.warning:not(.charging) {
+    color: @yellow;
+    background-color: alpha(@yellow, 0.10);
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    background-color: alpha(@red, 0.12);
+    animation: battery-critical 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes battery-critical {
+    from {
+        background-color: alpha(@red, 0.10);
+    }
+    to {
+        background-color: alpha(@red, 0.28);
+    }
+}
+
+/* Tray */
+
+#tray {
+    color: @accent;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#tray menu {
+    background-color: @panel;
+    color: @fg;
+    border: 1px solid @border;
+}
+
+#tray menu menuitem:hover {
+    background-color: alpha(@accent, 0.18);
+}
+
+/* Power */
+
+#custom-power {
+    color: @accent;
+    transition: all 120ms ease;
+}
+
+#custom-power:hover {
+    color: @fg;
+}
+
+/* Tooltips */
+
+tooltip {
+    background-color: transparent;
+}
+
+tooltip label {
+    background-color: @panel;
+    color: @fg;
+    border: 1px solid @border;
+    padding: 8px 10px;
+}
